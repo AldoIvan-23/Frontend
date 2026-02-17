@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: veterinaria
+          uri: lb://svc-veterinaria
+          predicates:
+            - Path=/veterinaria/**
+        - id: clientes
+          uri: lb://svc-clientes
+          predicates:
+            - Path=/clientes/**
+        - id: responsables
+          uri: lb://svc-responsables
+          predicates:
+            - Path=/responsables/**
+        - id: mascotas
+          uri: lb://svc-mascotas
+          predicates:
+            - Path=/mascotas/**
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

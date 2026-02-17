@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: veterinaria
+          uri: lb://svc-veterinaria
+          predicates:
+            - Path=/veterinaria/**
+        - id: clientes
+          uri: lb://svc-clientes
+          predicates:
+            - Path=/clientes/**
+        - id: responsables
+          uri: lb://svc-responsables
+          predicates:
+            - Path=/responsables/**
+        - id: mascotas
+          uri: lb://svc-mascotas
+          predicates:
+            - Path=/mascotas/**
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+eureka:
+  instance:
+    prefer-ip-address: false
+    hostname: localhost

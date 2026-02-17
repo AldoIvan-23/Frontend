@@ -1,0 +1,28 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    # Este servidor NO debe registrarse en sí mismo
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    enable-self-preservation: true       # Mantiene instancias registradas brevemente si hay fallos de red
+    wait-time-in-ms-when-sync-empty: 0
+  instance:
+    hostname: localhost                  # 👈 Fuerza "localhost" para compatibilidad con Gateway y servicios
+    prefer-ip-address: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    org.springframework.cloud.netflix.eureka: INFO

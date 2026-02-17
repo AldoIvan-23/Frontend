@@ -1,0 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      routes:
+        - id: veterinaria
+          uri: lb://svc-veterinaria
+          predicates:
+            - Path=/veterinaria/**
+        - id: clientes
+          uri: lb://svc-clientes
+          predicates:
+             - Path=/clientes/**
+      filters:
+        - StripPrefix=1				
+        - id: responsables
+          uri: lb://svc-responsables
+          predicates:
+            - Path=/responsables/**
+        - id: mascotas
+          uri: lb://svc-mascotas
+          predicates:
+            - Path=/mascotas/**
+
+      globalcors:
+        add-to-simple-url-handler-mapping: true   # 👈 Importante: activa CORS
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+  allowedMethods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+  allowedHeaders: "*"
+  allowCredentials: true
+
+eureka:
+  client:
+    register-with-eureka: true                   # 👈 se necesita para mostrarse en el dashboard
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: false
+    hostname: localhost
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty.http.client: DEBUG
