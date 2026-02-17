@@ -14,7 +14,20 @@
     "importHelpers": true,
     "target": "ES2022",
     "module": "preserve"
+
   },
+   "paths": {
+      "compilerOptions": {
+        "baseUrl": "./",
+        "paths": {
+          "@core/*": ["src/app/core/*"],
+          "@features/*": ["src/app/features/*"],
+          "@environments/*": ["src/environments/*"]
+        }
+      },
+      "include": ["src/**/*.ts"]
+    },
+
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,

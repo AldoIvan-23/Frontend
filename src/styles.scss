@@ -1,1 +1,170 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  --primary: #1976d2;
+  --primary-dark: #115293;
+  --accent: #64b5f6;
+  --background: #f4f6f8;
+  --text: #333;
+  --success: #2e7d32;
+  --error: #c62828;
+  --radius: 12px;
+  --shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ------------------------------
+   Enlaces y botones
+--------------------------------*/
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button[mat-raised-button] {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: background-color 0.2s ease-in-out;
+}
+
+button[mat-raised-button]:hover {
+  filter: brightness(0.95);
+}
+
+/* ------------------------------
+   Cabeceras y layout
+--------------------------------*/
+h1, h2, h3 {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-align: center;
+}
+
+header {
+  background-color: var(--primary);
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+main {
+  padding: 1.5rem;
+}
+
+/* ------------------------------
+   Tarjetas y contenedores
+--------------------------------*/
+mat-card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background-color: white;
+  transition: transform 0.2s ease-in-out;
+}
+
+mat-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ------------------------------
+   Formularios
+--------------------------------*/
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+input[matInput], textarea[matInput] {
+  background: #fff;
+}
+
+/* ------------------------------
+   Tablas
+--------------------------------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  text-align: left;
+  padding: 8px;
+}
+
+td {
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:hover td {
+  background-color: #e3f2fd;
+}
+
+/* ------------------------------
+   Tarjetas de estadísticas
+--------------------------------*/
+.stats mat-card h3 {
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.stats mat-card p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* ------------------------------
+   Animaciones suaves
+--------------------------------*/
+.fade-in {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------
+   Footer
+--------------------------------*/
+footer {
+  background: var(--primary-dark);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
