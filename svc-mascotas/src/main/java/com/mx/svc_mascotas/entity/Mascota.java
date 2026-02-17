@@ -8,13 +8,13 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Entity
-@Table(name = "MASCOTAS")
+@Table(name = "MASCOTA")
 @Data
 public class Mascota {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID_MASCOTA")
+    @Column(name = "ID")
     private Long id;
 
     @NotBlank
